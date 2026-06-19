@@ -1,0 +1,178 @@
+# =============================================================================
+# Oscillations & Waves Distilled — .gitignore  (Physis L1)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 진동·파동 시뮬레이션 산출물 ──────────────────────────────────────────────
+# 정규모드 고유값, FDTD 파동장, FFT 스펙트럼, 공명/분산 스캔의 직렬화 결과
+normal_mode_runs/
+fdtd_runs/
+wavefield_snapshots/
+fft_spectra/
+resonance_sweeps/
+dispersion_scans/
+*.wavefield
+*.trajectory
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: SHM 위상공간 · 감쇠 세 영역 · 공명 곡선·위상 지연
+# Ch2: 박놀이 · 정규모드 형상 · 격자 분산관계 ω(k)
+# Ch3: 달랑베르 진행파 · 정상파 배음 · 군속도 vs 위상속도
+# Ch4: 푸리에 급수 수렴·깁스 현상 · Δt·Δω 불확정성 · 임펄스 응답
+# Ch5: 공명 보편성(진자·LC·분자·다리) · 감수율 χ · Q값 선폭
+# Ch6: 두 슬릿/단일 슬릿 회절 · 도플러·마하 원뿔 · 물결 분산
+# Ch7: FDTD CFL 안정/발산 · 정규모드 고유값 · FFT · 파동→슈뢰딩거
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── Parameter sweeps ─────────────────────────────────────────────────────────
+# 진동수 ω sweep · Courant 수 C sweep · 감쇠 γ / Q값 sweep · 파수 k sweep
+sweeps/
+omega_studies/
+courant_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+fdtd_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 증명·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# data/ 디렉토리 (참조 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
